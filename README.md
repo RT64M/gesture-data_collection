@@ -1,5 +1,13 @@
 # Gesture Data Collection and Evaluation
 
+[Launch the browser demo](https://rt64m.github.io/gesture-data_collection/)
+
+Live Demo:
+
+- [Project showcase](https://rt64m.github.io/gesture-data_collection/)
+- [Participant collection](https://rt64m.github.io/gesture-data_collection/demo/)
+- [Researcher console](https://rt64m.github.io/gesture-data_collection/researcher/)
+
 Gesture Data Collection and Evaluation is a research prototype for collecting natural human gestures over computer interface screenshots and evaluating multimodal models on gesture-intent understanding.
 
 The project has two main surfaces:

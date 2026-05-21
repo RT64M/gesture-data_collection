@@ -10,6 +10,15 @@ RESEARCHER_DIR = ROOT / "docs" / "researcher"
 
 
 class StaticPublicDemoTests(unittest.TestCase):
+    def test_readme_leads_with_clickable_live_demo(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+        self.assertIn("Live Demo", readme[:1200])
+        self.assertIn("https://rt64m.github.io/gesture-data_collection/", readme[:1200])
+        self.assertIn("Launch the browser demo", readme[:1200])
+        self.assertIn("Participant collection", readme[:1200])
+        self.assertIn("Researcher console", readme[:1200])
+
     def test_pages_root_launches_collection_and_researcher_demos(self) -> None:
         html = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
 
