@@ -1,0 +1,56 @@
+.DS_Store
+
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Local secrets. Keep the public template tracked.
+.env
+.env.*
+!.env.example
+
+# Local test/browser/scratch output
+.tmp-tests/
+.superpowers/
+.playwright-cli/
+
+# Python environments and package caches
+.uv-cache/
+.venv/
+
+# Local databases, participant media, questionnaires, run outputs, and exports.
+# These paths may contain real collection data and must stay out of Git.
+data/
+runs/
+output/
+*.sqlite
+*.sqlite-*
+
+# Generated frontend dependencies/build output.
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+gesture_eval/web/static/app/assets/
+gesture_eval/web/static/app/index.html
+
+# Local desktop screenshots and recording scratch files.
+pic/
+scripts/*.png
+scripts/*.webm
+
+# Agent/development process notes kept locally, not in the public repository.
+AGENTS.md
+ARCHITECTURE.md
+INTERFACE.md
+NICKNAME.md
+TODO.md
+HUMAN.md
+FIX_PLAN.md
+plan.md
+fix_*.md
+fix-plan_*.md
+archive/
+docs/superpowers/
+docs/deployment_google_cloud_vm.md

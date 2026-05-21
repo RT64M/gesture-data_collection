@@ -1,0 +1,24 @@
+[project]
+name = "gesture-intention-data"
+version = "0.1.0"
+description = "Multimodal gesture intent evaluation dataset and runner."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "fastapi>=0.116.1",
+    "httpx>=0.28.1",
+    "python-multipart>=0.0.20",
+    "requests>=2.32.5",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+gesture-eval = "gesture_eval.cli:main"
+gesture-screenshot = "gesture_eval.screenshot_cli:main"
+gesture-web = "gesture_eval.web.__main__:main"
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+package = false

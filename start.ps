@@ -1,0 +1,14 @@
+# This file is intentionally kept as a PowerShell-compatible launcher because
+# the user requested start.ps. On Windows, start.ps1 is the standard PowerShell
+# script extension and should be preferred.
+
+param(
+    [string]$HostName = "127.0.0.1",
+    [int]$Port = 8765,
+    [string]$Database = "",
+    [string]$MediaPipeAssets = "cdn",
+    [switch]$NoBrowser
+)
+
+$ScriptPath = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "start.ps1"
+& $ScriptPath -HostName $HostName -Port $Port -Database $Database -MediaPipeAssets $MediaPipeAssets -NoBrowser:$NoBrowser

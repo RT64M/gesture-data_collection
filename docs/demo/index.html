@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gesture Collection Public Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Static public walkthrough</p>
+          <h1>Gesture Collection Demo</h1>
+        </div>
+        <div class="session-chip">
+          <span class="dot"></span>
+          <span id="sessionLabel">Session DEMO-001</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <nav class="stepper" aria-label="Demo steps">
+          <button class="step-pill is-active" type="button" data-step="collect">
+            <span>01</span>
+            <strong>Collect</strong>
+          </button>
+          <button class="step-pill" type="button" data-step="cross" disabled>
+            <span>02</span>
+            <strong>Cross Evaluation</strong>
+          </button>
+          <button class="step-pill" type="button" data-step="questionnaire" disabled>
+            <span>03</span>
+            <strong>Questionnaire</strong>
+          </button>
+          <button class="step-pill" type="button" data-step="upload" disabled>
+            <span>04</span>
+            <strong>Upload Preview</strong>
+          </button>
+        </nav>
+
+        <section class="panel is-active" id="collect" aria-labelledby="collectTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Round 1</p>
+              <h2 id="collectTitle">Gesture Collection</h2>
+            </div>
+            <p class="panel-note">Record one gesture over the synthetic task screenshot.</p>
+          </div>
+
+          <div class="collection-grid">
+            <article class="screenshot-card">
+              <div class="asset-frame">
+                <img src="../images/sample-calendar.png" alt="Synthetic calendar interface" />
+                <div class="target-grid" id="targetGrid" aria-label="Target region grid"></div>
+              </div>
+              <div class="card-footer">
+                <span>Target region</span>
+                <strong id="targetSummary">No cells selected</strong>
+              </div>
+            </article>
+
+            <article class="recording-card">
+              <div class="video-stage">
+                <video id="livePreview" autoplay muted playsinline></video>
+                <video id="recordedPreview" controls playsinline hidden></video>
+                <div class="canvas-stage" id="canvasStage" hidden>
+                  <canvas id="syntheticCanvas" width="960" height="540"></canvas>
+                </div>
+                <div class="stage-status" id="recordingStatus">Camera is optional for this static demo.</div>
+              </div>
+
+              <div class="recording-controls">
+                <button class="secondary-button" type="button" id="cameraButton">Enable Camera</button>
+                <button class="primary-button" type="button" id="recordButton">Record 4 Seconds</button>
+              </div>
+            </article>
+          </div>
+
+          <form class="form-grid" id="collectionForm">
+            <label>
+              Gesture description
+              <input id="gestureDescription" type="text" placeholder="Example: Pointing at the 10:00 design review slot" />
+            </label>
+            <label>
+              Intended action
+              <input id="intentDescription" type="text" placeholder="Example: Open the design review event" />
+            </label>
+          </form>
+
+          <div class="action-row">
+            <button class="primary-button" type="button" id="toCrossButton" disabled>Continue to Cross Evaluation</button>
+          </div>
+        </section>
+
+        <section class="panel" id="cross" aria-labelledby="crossTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Round 2</p>
+              <h2 id="crossTitle">Cross Evaluation</h2>
+            </div>
+            <p class="panel-note">The evaluator reviews the clip collected in Round 1.</p>
+          </div>
+
+          <div class="evaluation-layout">
+            <article class="replay-card">
+              <video id="crossClip" controls playsinline></video>
+              <div class="card-footer">
+                <span>Source clip</span>
+                <strong>Reused from collection</strong>
+              </div>
+            </article>
+
+            <form class="stacked-form" id="crossForm">
+              <label>
+                Evaluator gesture observation
+                <textarea id="crossGesture" rows="4" placeholder="Describe what the hand appears to indicate."></textarea>
+              </label>
+              <label>
+                Evaluator predicted intent
+                <textarea id="crossIntent" rows="4" placeholder="Describe the likely user goal."></textarea>
+              </label>
+              <div class="split-row">
+                <label>
+                  Confidence
+                  <select id="crossConfidence">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+                <label>
+                  Match quality
+                  <select id="crossMatch">
+                    <option value="partial">Partial</option>
+                    <option value="correct">Correct</option>
+                    <option value="wrong">Wrong</option>
+                  </select>
+                </label>
+              </div>
+            </form>
+          </div>
+
+          <div class="action-row">
+            <button class="secondary-button" type="button" data-back="collect">Back</button>
+            <button class="primary-button" type="button" id="toQuestionnaireButton" disabled>Continue to Questionnaire</button>
+          </div>
+        </section>
+
+        <section class="panel" id="questionnaire" aria-labelledby="questionnaireTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Round 3</p>
+              <h2 id="questionnaireTitle">Questionnaire</h2>
+            </div>
+            <p class="panel-note">Capture final participant context for the demo record.</p>
+          </div>
+
+          <form class="questionnaire" id="questionnaireForm">
+            <fieldset>
+              <legend>How natural did the task feel?</legend>
+              <label><input type="radio" name="naturalness" value="high" /> Natural</label>
+              <label><input type="radio" name="naturalness" value="medium" checked /> Neutral</label>
+              <label><input type="radio" name="naturalness" value="low" /> Unnatural</label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Which input context applied?</legend>
+              <label><input type="checkbox" name="context" value="desktop" checked /> Desktop interface</label>
+              <label><input type="checkbox" name="context" value="remote" /> Remote collection</label>
+              <label><input type="checkbox" name="context" value="review" /> Research review</label>
+            </fieldset>
+
+            <label>
+              Final comment
+              <textarea id="finalComment" rows="5" placeholder="Optional note about the gesture or screen context."></textarea>
+            </label>
+          </form>
+
+          <div class="action-row">
+            <button class="secondary-button" type="button" data-back="cross">Back</button>
+            <button class="primary-button" type="button" id="toUploadButton">Continue to Upload Preview</button>
+          </div>
+        </section>
+
+        <section class="panel" id="upload" aria-labelledby="uploadTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Round 4</p>
+              <h2 id="uploadTitle">Upload Preview</h2>
+            </div>
+            <p class="panel-note">No network request is made; this simulates the final package step.</p>
+          </div>
+
+          <div class="upload-layout">
+            <article class="manifest-card">
+              <h3>Demo package manifest</h3>
+              <dl>
+                <div>
+                  <dt>Record</dt>
+                  <dd id="manifestRecord">pending</dd>
+                </div>
+                <div>
+                  <dt>Video</dt>
+                  <dd id="manifestVideo">pending</dd>
+                </div>
+                <div>
+                  <dt>Evaluation</dt>
+                  <dd id="manifestEval">pending</dd>
+                </div>
+                <div>
+                  <dt>Questionnaire</dt>
+                  <dd id="manifestQuestionnaire">pending</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="upload-card">
+              <div class="progress-shell">
+                <div class="progress-fill" id="uploadProgress"></div>
+              </div>
+              <p id="uploadStatus">Ready to simulate local packaging.</p>
+              <button class="primary-button" type="button" id="simulateUploadButton">Simulate Upload</button>
+              <pre id="receipt" aria-live="polite"></pre>
+            </article>
+          </div>
+
+          <div class="action-row">
+            <button class="secondary-button" type="button" data-back="questionnaire">Back</button>
+            <button class="secondary-button" type="button" id="resetButton">Reset Demo</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="demo.js"></script>
+  </body>
+</html>
