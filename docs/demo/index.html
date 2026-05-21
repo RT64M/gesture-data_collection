@@ -3,103 +3,214 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gesture Collection Public Demo</title>
+    <title>Participant Collection Demo</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <div>
-          <p class="eyebrow">Static public walkthrough</p>
-          <h1>Gesture Collection Demo</h1>
+          <p class="eyebrow">Static mirror of /collect</p>
+          <h1>Gesture Data Collection</h1>
         </div>
-        <div class="session-chip">
-          <span class="dot"></span>
-          <span id="sessionLabel">Session DEMO-001</span>
+        <div class="topbar-actions">
+          <a href="../">Pages Home</a>
+          <a href="../researcher/">Research Console</a>
+          <span class="session-chip"><span class="dot"></span>Session DEMO-001</span>
         </div>
       </header>
 
       <main class="workspace">
-        <nav class="stepper" aria-label="Demo steps">
-          <button class="step-pill is-active" type="button" data-step="collect">
-            <span>01</span>
-            <strong>Collect</strong>
+        <nav class="stepper" aria-label="Participant workflow">
+          <button class="step-pill is-active" type="button" data-screen="home">
+            <span>00</span>
+            <strong>Participant Entry</strong>
           </button>
-          <button class="step-pill" type="button" data-step="cross" disabled>
+          <button class="step-pill" type="button" data-screen="session" disabled>
+            <span>01</span>
+            <strong>Collection In Progress</strong>
+          </button>
+          <button class="step-pill" type="button" data-screen="cross" disabled>
             <span>02</span>
             <strong>Cross Evaluation</strong>
           </button>
-          <button class="step-pill" type="button" data-step="questionnaire" disabled>
+          <button class="step-pill" type="button" data-screen="questionnaire" disabled>
             <span>03</span>
             <strong>Questionnaire</strong>
           </button>
-          <button class="step-pill" type="button" data-step="upload" disabled>
+          <button class="step-pill" type="button" data-screen="upload" disabled>
             <span>04</span>
             <strong>Upload Preview</strong>
           </button>
         </nav>
 
-        <section class="panel is-active" id="collect" aria-labelledby="collectTitle">
-          <div class="panel-heading">
+        <section class="screen is-active" id="home" aria-labelledby="homeTitle">
+          <div class="screen-heading">
             <div>
-              <p class="eyebrow">Round 1</p>
-              <h2 id="collectTitle">Gesture Collection</h2>
+              <p class="eyebrow">Participant Entry</p>
+              <h2 id="homeTitle">Gesture Data Collection</h2>
             </div>
-            <p class="panel-note">Record one gesture over the synthetic task screenshot.</p>
+            <span class="status-pill">English static demo</span>
           </div>
 
-          <div class="collection-grid">
+          <div class="home-grid">
+            <article class="entry-card">
+              <ol class="entry-steps">
+                <li>
+                  <span>1</span>
+                  <div>
+                    <strong>Choose language</strong>
+                    <p>English is selected for this public demo.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>2</span>
+                  <div>
+                    <strong>Enter username</strong>
+                    <p>Use a demo participant name before opening the session.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>3</span>
+                  <div>
+                    <strong>Record gestures</strong>
+                    <p>Record short clips, describe intent, review the package, then simulate upload.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <form class="entry-form">
+                <label>
+                  Participant username
+                  <input id="participantName" type="text" value="demo_participant" autocomplete="off" />
+                </label>
+                <label class="checkbox-line">
+                  <input id="collectionConsent" type="checkbox" checked />
+                  <span>Collection consent: I understand this demo keeps data in this browser and performs no real upload.</span>
+                </label>
+              </form>
+
+              <div class="action-row">
+                <button class="primary-button" type="button" id="startCollectionButton">Start Collection</button>
+              </div>
+            </article>
+
+            <aside class="config-card" aria-label="Collection configuration">
+              <h3>Collection Settings</h3>
+              <dl>
+                <div>
+                  <dt>Sampling Mode</dt>
+                  <dd>coverage_gap</dd>
+                </div>
+                <div>
+                  <dt>Target Count</dt>
+                  <dd>10 records per session</dd>
+                </div>
+                <div>
+                  <dt>Coverage Target Users</dt>
+                  <dd>5 active users per screenshot</dd>
+                </div>
+                <div>
+                  <dt>Upload Timing</dt>
+                  <dd>final_review</dd>
+                </div>
+              </dl>
+              <div class="readiness-grid">
+                <span>4 seconds recorded each</span>
+                <span>Local backup ready</span>
+                <span>Research use only</span>
+                <span>Start after consent</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" id="session" aria-labelledby="sessionTitle">
+          <div class="screen-heading">
+            <div>
+              <p class="eyebrow">Collection In Progress</p>
+              <h2 id="sessionTitle">Record 1 of 10</h2>
+            </div>
+            <div class="receipt-strip">
+              <span>Local backup ready</span>
+              <span id="sessionStepLabel">1. Record</span>
+              <span>2. Describe</span>
+              <span>3. Submit</span>
+            </div>
+          </div>
+
+          <div class="collection-layout">
             <article class="screenshot-card">
+              <div class="card-header">
+                <h3>Target Screenshot</h3>
+                <span class="status-pill">sample-calendar</span>
+              </div>
               <div class="asset-frame">
                 <img src="../images/sample-calendar.png" alt="Synthetic calendar interface" />
-                <div class="target-grid" id="targetGrid" aria-label="Target region grid"></div>
+                <div class="target-grid" id="targetGrid" aria-label="16 cell target region grid"></div>
               </div>
               <div class="card-footer">
-                <span>Target region</span>
-                <strong id="targetSummary">No cells selected</strong>
+                <span>Normalized target box</span>
+                <strong id="targetSummary">Select cells after confirming video</strong>
               </div>
             </article>
 
             <article class="recording-card">
+              <div class="card-header">
+                <h3>Hand Camera</h3>
+                <span class="status-pill" id="handStatus">Waiting for hand detection</span>
+              </div>
               <div class="video-stage">
                 <video id="livePreview" autoplay muted playsinline></video>
                 <video id="recordedPreview" controls playsinline hidden></video>
                 <div class="canvas-stage" id="canvasStage" hidden>
                   <canvas id="syntheticCanvas" width="960" height="540"></canvas>
                 </div>
-                <div class="stage-status" id="recordingStatus">Camera is optional for this static demo.</div>
+                <div class="stage-status" id="recordingStatus">MediaPipe hand tracking is ready.</div>
               </div>
-
+              <div class="media-state">
+                <span>Preview direction: mirrored</span>
+                <span>Overlay: not saved</span>
+                <span>Landmarks: optional export only</span>
+              </div>
               <div class="recording-controls">
                 <button class="secondary-button" type="button" id="cameraButton">Enable Camera</button>
                 <button class="primary-button" type="button" id="recordButton">Record 4 Seconds</button>
+                <button class="secondary-button" type="button" id="confirmVideoButton" disabled>Confirm Video and Continue</button>
+                <button class="ghost-button" type="button" id="skipButton">Skip Current Screenshot</button>
+                <button class="ghost-button" type="button" id="stopButton">Stop Collection</button>
               </div>
             </article>
           </div>
 
-          <form class="form-grid" id="collectionForm">
-            <label>
-              Gesture description
-              <input id="gestureDescription" type="text" placeholder="Example: Pointing at the 10:00 design review slot" />
-            </label>
-            <label>
-              Intended action
-              <input id="intentDescription" type="text" placeholder="Example: Open the design review event" />
-            </label>
-          </form>
-
-          <div class="action-row">
-            <button class="primary-button" type="button" id="toCrossButton" disabled>Continue to Cross Evaluation</button>
-          </div>
+          <section class="describe-panel" id="describePanel" hidden>
+            <div>
+              <p class="eyebrow">Describe Gesture and Intent</p>
+              <h3>Submit this record</h3>
+            </div>
+            <form class="form-grid" id="collectionForm">
+              <label>
+                Gesture description
+                <input id="gestureDescription" type="text" value="Pointing at the 10:00 design review slot" />
+              </label>
+              <label>
+                Intended action
+                <input id="intentDescription" type="text" value="Open the design review event details" />
+              </label>
+            </form>
+            <div class="action-row">
+              <button class="primary-button" type="button" id="submitRecordButton" disabled>Submit Record</button>
+            </div>
+          </section>
         </section>
 
-        <section class="panel" id="cross" aria-labelledby="crossTitle">
-          <div class="panel-heading">
+        <section class="screen" id="cross" aria-labelledby="crossTitle">
+          <div class="screen-heading">
             <div>
-              <p class="eyebrow">Round 2</p>
+              <p class="eyebrow">Inserted review round</p>
               <h2 id="crossTitle">Cross Evaluation</h2>
             </div>
-            <p class="panel-note">The evaluator reviews the clip collected in Round 1.</p>
+            <span class="status-pill">Reuses the first recorded clip</span>
           </div>
 
           <div class="evaluation-layout">
@@ -114,18 +225,18 @@
             <form class="stacked-form" id="crossForm">
               <label>
                 Evaluator gesture observation
-                <textarea id="crossGesture" rows="4" placeholder="Describe what the hand appears to indicate."></textarea>
+                <textarea id="crossGesture" rows="4">The hand points toward the calendar slot in the upper middle of the screenshot.</textarea>
               </label>
               <label>
                 Evaluator predicted intent
-                <textarea id="crossIntent" rows="4" placeholder="Describe the likely user goal."></textarea>
+                <textarea id="crossIntent" rows="4">The participant likely wants to open the design review event.</textarea>
               </label>
               <div class="split-row">
                 <label>
                   Confidence
                   <select id="crossConfidence">
                     <option value="medium">Medium</option>
-                    <option value="high">High</option>
+                    <option value="high" selected>High</option>
                     <option value="low">Low</option>
                   </select>
                 </label>
@@ -133,7 +244,7 @@
                   Match quality
                   <select id="crossMatch">
                     <option value="partial">Partial</option>
-                    <option value="correct">Correct</option>
+                    <option value="correct" selected>Correct</option>
                     <option value="wrong">Wrong</option>
                   </select>
                 </label>
@@ -142,38 +253,38 @@
           </div>
 
           <div class="action-row">
-            <button class="secondary-button" type="button" data-back="collect">Back</button>
-            <button class="primary-button" type="button" id="toQuestionnaireButton" disabled>Continue to Questionnaire</button>
+            <button class="secondary-button" type="button" data-back="session">Back</button>
+            <button class="primary-button" type="button" id="toQuestionnaireButton">Continue to Questionnaire</button>
           </div>
         </section>
 
-        <section class="panel" id="questionnaire" aria-labelledby="questionnaireTitle">
-          <div class="panel-heading">
+        <section class="screen" id="questionnaire" aria-labelledby="questionnaireTitle">
+          <div class="screen-heading">
             <div>
-              <p class="eyebrow">Round 3</p>
+              <p class="eyebrow">Participant context</p>
               <h2 id="questionnaireTitle">Questionnaire</h2>
             </div>
-            <p class="panel-note">Capture final participant context for the demo record.</p>
+            <span class="status-pill">Required fields mirrored</span>
           </div>
 
           <form class="questionnaire" id="questionnaireForm">
             <fieldset>
               <legend>How natural did the task feel?</legend>
-              <label><input type="radio" name="naturalness" value="high" /> Natural</label>
-              <label><input type="radio" name="naturalness" value="medium" checked /> Neutral</label>
+              <label><input type="radio" name="naturalness" value="high" checked /> Natural</label>
+              <label><input type="radio" name="naturalness" value="medium" /> Neutral</label>
               <label><input type="radio" name="naturalness" value="low" /> Unnatural</label>
             </fieldset>
 
             <fieldset>
               <legend>Which input context applied?</legend>
               <label><input type="checkbox" name="context" value="desktop" checked /> Desktop interface</label>
-              <label><input type="checkbox" name="context" value="remote" /> Remote collection</label>
+              <label><input type="checkbox" name="context" value="remote" checked /> Remote collection</label>
               <label><input type="checkbox" name="context" value="review" /> Research review</label>
             </fieldset>
 
             <label>
               Final comment
-              <textarea id="finalComment" rows="5" placeholder="Optional note about the gesture or screen context."></textarea>
+              <textarea id="finalComment" rows="5">The screenshot was clear and the target region was easy to identify.</textarea>
             </label>
           </form>
 
@@ -183,50 +294,61 @@
           </div>
         </section>
 
-        <section class="panel" id="upload" aria-labelledby="uploadTitle">
-          <div class="panel-heading">
+        <section class="screen" id="upload" aria-labelledby="uploadTitle">
+          <div class="screen-heading">
             <div>
-              <p class="eyebrow">Round 4</p>
+              <p class="eyebrow">Submission Receipt</p>
               <h2 id="uploadTitle">Upload Preview</h2>
             </div>
-            <p class="panel-note">No network request is made; this simulates the final package step.</p>
+            <span class="status-pill">No network request is made</span>
           </div>
 
           <div class="upload-layout">
             <article class="manifest-card">
-              <h3>Demo package manifest</h3>
+              <h3>Submission Receipt</h3>
               <dl>
                 <div>
-                  <dt>Record</dt>
+                  <dt>Submitted records</dt>
                   <dd id="manifestRecord">pending</dd>
                 </div>
                 <div>
-                  <dt>Video</dt>
-                  <dd id="manifestVideo">pending</dd>
-                </div>
-                <div>
-                  <dt>Evaluation</dt>
-                  <dd id="manifestEval">pending</dd>
+                  <dt>Pending local uploads</dt>
+                  <dd>0</dd>
                 </div>
                 <div>
                   <dt>Questionnaire</dt>
                   <dd id="manifestQuestionnaire">pending</dd>
                 </div>
+                <div>
+                  <dt>Zip backup</dt>
+                  <dd id="manifestVideo">pending</dd>
+                </div>
               </dl>
+              <div class="representation-list">
+                <label><input type="checkbox" checked /> Upload Original Video</label>
+                <label><input type="checkbox" checked /> Upload Hand Crop Video</label>
+                <label><input type="checkbox" checked /> Upload 21 Points JSON</label>
+              </div>
             </article>
 
             <article class="upload-card">
+              <h3>Final upload controls</h3>
+              <p>This static page simulates the final review controls from the real app. It never contacts a server.</p>
               <div class="progress-shell">
                 <div class="progress-fill" id="uploadProgress"></div>
               </div>
               <p id="uploadStatus">Ready to simulate local packaging.</p>
-              <button class="primary-button" type="button" id="simulateUploadButton">Simulate Upload</button>
-              <pre id="receipt" aria-live="polite"></pre>
+              <div class="upload-actions">
+                <button class="secondary-button" type="button" id="retryButton">Retry Local Uploads</button>
+                <button class="secondary-button" type="button" id="downloadButton">Download Zip Backup</button>
+                <button class="primary-button" type="button" id="simulateUploadButton">Confirm and Upload</button>
+              </div>
             </article>
           </div>
 
+          <pre class="receipt" id="receipt" aria-live="polite"></pre>
+
           <div class="action-row">
-            <button class="secondary-button" type="button" data-back="questionnaire">Back</button>
             <button class="secondary-button" type="button" id="resetButton">Reset Demo</button>
           </div>
         </section>

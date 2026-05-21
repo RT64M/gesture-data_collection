@@ -66,10 +66,10 @@ The images below are synthetic AI-generated desktop/application screenshots used
 
 This repository also includes an English-only GitHub Pages showcase at [`docs/index.html`](docs/index.html). It is designed for direct browser launch and does not require the FastAPI server.
 
-The Pages showcase links to two static demos:
+The Pages showcase links to two static demos that mirror the real `/collect` and `/admin` surfaces as closely as possible without a backend:
 
 - [`docs/demo/index.html`](docs/demo/index.html): participant collection, cross evaluation using the same browser-local clip, questionnaire, and simulated upload.
-- [`docs/researcher/index.html`](docs/researcher/index.html): researcher screenshot library, coverage dashboard, cross-evaluation review, and model-evaluation report preview.
+- [`docs/researcher/index.html`](docs/researcher/index.html): research console dashboard, Cloudflare tunnel panel, provider settings, collection analysis, evaluation setup, and run detail preview.
 
 For GitHub Pages, publish the repository from the `docs/` folder and open the Pages root. For local preview, open `docs/index.html` in a current desktop browser.
 

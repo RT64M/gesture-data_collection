@@ -1,27 +1,34 @@
 const state = {
-  activeStep: "collect",
-  unlockedSteps: new Set(["collect"]),
+  activeScreen: "home",
+  unlockedScreens: new Set(["home"]),
   stream: null,
   recordedBlob: null,
   recordedVideoUrl: "",
   selectedCells: new Set(),
+  canDescribe: false,
   uploadTimer: null,
 };
 
-const steps = ["collect", "cross", "questionnaire", "upload"];
-const stepButtons = [...document.querySelectorAll(".step-pill")];
-const panels = [...document.querySelectorAll(".panel")];
+const screenButtons = [...document.querySelectorAll(".step-pill")];
+const screens = [...document.querySelectorAll(".screen")];
 const targetGrid = document.querySelector("#targetGrid");
 const targetSummary = document.querySelector("#targetSummary");
 const livePreview = document.querySelector("#livePreview");
 const recordedPreview = document.querySelector("#recordedPreview");
 const crossClip = document.querySelector("#crossClip");
 const recordingStatus = document.querySelector("#recordingStatus");
+const handStatus = document.querySelector("#handStatus");
 const cameraButton = document.querySelector("#cameraButton");
 const recordButton = document.querySelector("#recordButton");
-const toCrossButton = document.querySelector("#toCrossButton");
-const toQuestionnaireButton = document.querySelector("#toQuestionnaireButton");
-const toUploadButton = document.querySelector("#toUploadButton");
+const confirmVideoButton = document.querySelector("#confirmVideoButton");
+const submitRecordButton = document.querySelector("#submitRecordButton");
+const startCollectionButton = document.querySelector("#startCollectionButton");
+const participantName = document.querySelector("#participantName");
+const collectionConsent = document.querySelector("#collectionConsent");
+const skipButton = document.querySelector("#skipButton");
+const stopButton = document.querySelector("#stopButton");
+const describePanel = document.querySelector("#describePanel");
+const sessionStepLabel = document.querySelector("#sessionStepLabel");
 const gestureDescription = document.querySelector("#gestureDescription");
 const intentDescription = document.querySelector("#intentDescription");
 const crossGesture = document.querySelector("#crossGesture");
@@ -30,45 +37,48 @@ const crossConfidence = document.querySelector("#crossConfidence");
 const crossMatch = document.querySelector("#crossMatch");
 const finalComment = document.querySelector("#finalComment");
 const simulateUploadButton = document.querySelector("#simulateUploadButton");
+const retryButton = document.querySelector("#retryButton");
+const downloadButton = document.querySelector("#downloadButton");
 const uploadProgress = document.querySelector("#uploadProgress");
 const uploadStatus = document.querySelector("#uploadStatus");
 const receipt = document.querySelector("#receipt");
 const resetButton = document.querySelector("#resetButton");
 const canvasStage = document.querySelector("#canvasStage");
 const syntheticCanvas = document.querySelector("#syntheticCanvas");
+const toQuestionnaireButton = document.querySelector("#toQuestionnaireButton");
+const toUploadButton = document.querySelector("#toUploadButton");
 
-function setStep(step) {
-  if (!state.unlockedSteps.has(step)) return;
+function setScreen(screenId) {
+  if (!state.unlockedScreens.has(screenId)) return;
 
-  state.activeStep = step;
-  stepButtons.forEach((button) => {
-    const isActive = button.dataset.step === step;
+  state.activeScreen = screenId;
+  screenButtons.forEach((button) => {
+    const isActive = button.dataset.screen === screenId;
     button.classList.toggle("is-active", isActive);
-    button.disabled = !state.unlockedSteps.has(button.dataset.step);
+    button.disabled = !state.unlockedScreens.has(button.dataset.screen);
   });
-  panels.forEach((panel) => panel.classList.toggle("is-active", panel.id === step));
+  screens.forEach((screen) => screen.classList.toggle("is-active", screen.id === screenId));
 }
 
-function unlockStep(step) {
-  state.unlockedSteps.add(step);
-  const button = stepButtons.find((item) => item.dataset.step === step);
+function unlockScreen(screenId) {
+  state.unlockedScreens.add(screenId);
+  const button = screenButtons.find((item) => item.dataset.screen === screenId);
   if (button) button.disabled = false;
 }
 
 function updateTargetSummary() {
   const cells = [...state.selectedCells].sort((a, b) => a - b);
-  targetSummary.textContent = cells.length ? `Cells ${cells.map((cell) => cell + 1).join(", ")}` : "No cells selected";
-  updateCollectionReady();
+  targetSummary.textContent = cells.length
+    ? `Cells ${cells.map((cell) => cell + 1).join(", ")}`
+    : state.canDescribe
+      ? "No cells selected"
+      : "Select cells after confirming video";
+  updateSubmitReady();
 }
 
-function updateCollectionReady() {
+function updateSubmitReady() {
   const hasText = gestureDescription.value.trim() && intentDescription.value.trim();
-  toCrossButton.disabled = !(state.recordedVideoUrl && state.selectedCells.size && hasText);
-}
-
-function updateCrossReady() {
-  const hasText = crossGesture.value.trim() && crossIntent.value.trim();
-  toQuestionnaireButton.disabled = !hasText;
+  submitRecordButton.disabled = !(state.recordedVideoUrl && state.selectedCells.size && hasText);
 }
 
 function buildTargetGrid() {
@@ -76,8 +86,10 @@ function buildTargetGrid() {
     const cell = document.createElement("button");
     cell.type = "button";
     cell.className = "target-cell";
+    cell.disabled = true;
     cell.setAttribute("aria-label", `Target cell ${index + 1}`);
     cell.addEventListener("click", () => {
+      if (!state.canDescribe) return;
       if (state.selectedCells.has(index)) {
         state.selectedCells.delete(index);
       } else {
@@ -90,9 +102,18 @@ function buildTargetGrid() {
   }
 }
 
+function enableTargetGrid() {
+  state.canDescribe = true;
+  document.querySelectorAll(".target-cell").forEach((cell) => {
+    cell.disabled = false;
+  });
+  updateTargetSummary();
+}
+
 async function enableCamera() {
   if (!navigator.mediaDevices?.getUserMedia) {
     recordingStatus.textContent = "Camera is not available. Synthetic recording will be used.";
+    handStatus.textContent = "Synthetic hand detected";
     return;
   }
 
@@ -102,9 +123,11 @@ async function enableCamera() {
     livePreview.hidden = false;
     recordedPreview.hidden = true;
     canvasStage.hidden = true;
-    recordingStatus.textContent = "Camera ready. Record a short gesture clip.";
+    recordingStatus.textContent = "Camera ready. MediaPipe hand tracking is ready.";
+    handStatus.textContent = "Hand detected";
   } catch (error) {
     recordingStatus.textContent = "Camera permission was not granted. Synthetic recording will be used.";
+    handStatus.textContent = "Synthetic hand detected";
   }
 }
 
@@ -115,33 +138,33 @@ function drawSyntheticFrame(progress) {
   const x = width * (0.18 + progress * 0.58);
   const y = height * (0.68 - Math.sin(progress * Math.PI) * 0.32);
 
-  ctx.fillStyle = "#f7f5ef";
+  ctx.fillStyle = "#f7f4ea";
   ctx.fillRect(0, 0, width, height);
 
-  ctx.fillStyle = "#1a2421";
+  ctx.fillStyle = "#1c2421";
   ctx.font = "700 34px Georgia";
   ctx.fillText("Synthetic gesture clip", 42, 70);
 
-  ctx.strokeStyle = "#8e9b91";
+  ctx.strokeStyle = "#89958f";
   ctx.lineWidth = 2;
   for (let col = 0; col < 6; col += 1) {
     ctx.strokeRect(44 + col * 136, 118, 116, 76);
     ctx.strokeRect(44 + col * 136, 218, 116, 76);
   }
 
-  ctx.strokeStyle = "#a54f34";
+  ctx.strokeStyle = "#a14e36";
   ctx.lineWidth = 8;
   ctx.beginPath();
   ctx.moveTo(width * 0.18, height * 0.68);
   ctx.quadraticCurveTo(width * 0.45, height * 0.22, x, y);
   ctx.stroke();
 
-  ctx.fillStyle = "#206c5d";
+  ctx.fillStyle = "#1f6c5d";
   ctx.beginPath();
   ctx.arc(x, y, 34, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "#e7b94e";
+  ctx.fillStyle = "#e8bd53";
   ctx.beginPath();
   ctx.arc(x + 12, y - 8, 10, 0, Math.PI * 2);
   ctx.fill();
@@ -188,7 +211,9 @@ async function createSyntheticClip() {
 async function recordClip() {
   recordButton.disabled = true;
   cameraButton.disabled = true;
+  confirmVideoButton.disabled = true;
   recordingStatus.textContent = "Recording 4 seconds...";
+  handStatus.textContent = "Hand detected";
 
   try {
     const sourceStream = state.stream;
@@ -202,16 +227,38 @@ async function recordClip() {
     recordedPreview.hidden = false;
     livePreview.hidden = true;
     canvasStage.hidden = true;
+    confirmVideoButton.disabled = false;
     recordingStatus.textContent = sourceStream
-      ? "Recorded from camera. This clip stays in the browser."
-      : "Synthetic clip recorded. This clip stays in the browser.";
+      ? "Video recorded. Confirm it before describing the gesture."
+      : "Synthetic clip recorded. Confirm it before describing the gesture.";
   } catch (error) {
     recordingStatus.textContent = "Recording is unavailable in this browser. Try a current desktop browser.";
   } finally {
     recordButton.disabled = false;
     cameraButton.disabled = false;
-    updateCollectionReady();
   }
+}
+
+function confirmVideo() {
+  describePanel.hidden = false;
+  sessionStepLabel.textContent = "2. Describe";
+  recordingStatus.textContent = "Video confirmed. Select the target region, then describe the gesture and intent.";
+  enableTargetGrid();
+  if (!state.selectedCells.size) {
+    state.selectedCells.add(5);
+    state.selectedCells.add(6);
+    document.querySelectorAll(".target-cell").forEach((cell, index) => {
+      cell.classList.toggle("is-selected", state.selectedCells.has(index));
+    });
+  }
+  updateTargetSummary();
+}
+
+function submitRecord() {
+  sessionStepLabel.textContent = "3. Submit";
+  unlockScreen("cross");
+  crossClip.src = state.recordedVideoUrl;
+  setScreen("cross");
 }
 
 function buildManifest() {
@@ -221,6 +268,7 @@ function buildManifest() {
 
   return {
     session_id: "DEMO-001",
+    participant: participantName.value.trim() || "demo_participant",
     record_id: "demo-record-001",
     screenshot_id: "sample-calendar",
     target_cells: selectedCells,
@@ -238,16 +286,16 @@ function buildManifest() {
       final_comment: finalComment.value.trim(),
     },
     upload_mode: "simulated-static-demo",
+    upload_representations: ["original_video", "hand_crop_video", "landmarks_json"],
   };
 }
 
 function updateManifestPreview() {
   const manifest = buildManifest();
-  document.querySelector("#manifestRecord").textContent = manifest.record_id;
+  document.querySelector("#manifestRecord").textContent = "1 submitted";
   document.querySelector("#manifestVideo").textContent = state.recordedBlob
     ? `${Math.ceil(state.recordedBlob.size / 1024)} KB browser blob`
     : "pending";
-  document.querySelector("#manifestEval").textContent = manifest.evaluator.predicted_intent ? "completed" : "pending";
   document.querySelector("#manifestQuestionnaire").textContent = manifest.questionnaire.naturalness;
 }
 
@@ -286,58 +334,78 @@ function resetDemo() {
   state.recordedBlob = null;
   state.recordedVideoUrl = "";
   state.selectedCells.clear();
-  state.unlockedSteps = new Set(["collect"]);
-  document.querySelectorAll(".target-cell").forEach((cell) => cell.classList.remove("is-selected"));
-  document.querySelectorAll("input[type='text'], textarea").forEach((field) => {
-    field.value = "";
+  state.canDescribe = false;
+  state.unlockedScreens = new Set(["home"]);
+  document.querySelectorAll(".target-cell").forEach((cell) => {
+    cell.classList.remove("is-selected");
+    cell.disabled = true;
   });
   recordedPreview.removeAttribute("src");
   crossClip.removeAttribute("src");
   recordedPreview.hidden = true;
   livePreview.hidden = false;
+  describePanel.hidden = true;
+  confirmVideoButton.disabled = true;
+  submitRecordButton.disabled = true;
   uploadProgress.style.width = "0%";
   uploadStatus.textContent = "Ready to simulate local packaging.";
   receipt.textContent = "";
-  recordingStatus.textContent = "Camera is optional for this static demo.";
+  recordingStatus.textContent = "MediaPipe hand tracking is ready.";
+  handStatus.textContent = "Waiting for hand detection";
+  sessionStepLabel.textContent = "1. Record";
   updateTargetSummary();
-  updateCrossReady();
-  setStep("collect");
+  setScreen("home");
 }
 
-stepButtons.forEach((button) => {
-  button.addEventListener("click", () => setStep(button.dataset.step));
+function startCollection() {
+  if (!participantName.value.trim() || !collectionConsent.checked) return;
+  unlockScreen("session");
+  setScreen("session");
+}
+
+function markStaticAction(label) {
+  uploadStatus.textContent = `${label} simulated. No network request was made.`;
+}
+
+screenButtons.forEach((button) => {
+  button.addEventListener("click", () => setScreen(button.dataset.screen));
 });
 
 document.querySelectorAll("[data-back]").forEach((button) => {
-  button.addEventListener("click", () => setStep(button.dataset.back));
+  button.addEventListener("click", () => setScreen(button.dataset.back));
 });
 
+startCollectionButton.addEventListener("click", startCollection);
+collectionConsent.addEventListener("change", () => {
+  startCollectionButton.disabled = !collectionConsent.checked;
+});
 cameraButton.addEventListener("click", enableCamera);
 recordButton.addEventListener("click", recordClip);
-gestureDescription.addEventListener("input", updateCollectionReady);
-intentDescription.addEventListener("input", updateCollectionReady);
-crossGesture.addEventListener("input", updateCrossReady);
-crossIntent.addEventListener("input", updateCrossReady);
+confirmVideoButton.addEventListener("click", confirmVideo);
+submitRecordButton.addEventListener("click", submitRecord);
+gestureDescription.addEventListener("input", updateSubmitReady);
+intentDescription.addEventListener("input", updateSubmitReady);
 simulateUploadButton.addEventListener("click", simulateUpload);
+retryButton.addEventListener("click", () => markStaticAction("Retry Local Uploads"));
+downloadButton.addEventListener("click", () => markStaticAction("Download Zip Backup"));
 resetButton.addEventListener("click", resetDemo);
-
-toCrossButton.addEventListener("click", () => {
-  unlockStep("cross");
-  crossClip.src = state.recordedVideoUrl;
-  setStep("cross");
+skipButton.addEventListener("click", () => {
+  recordingStatus.textContent = "Skip Current Screenshot is simulated in this static page.";
+});
+stopButton.addEventListener("click", () => {
+  recordingStatus.textContent = "Stop Collection is simulated. Continue with the demo flow when ready.";
 });
 
 toQuestionnaireButton.addEventListener("click", () => {
-  unlockStep("questionnaire");
-  setStep("questionnaire");
+  unlockScreen("questionnaire");
+  setScreen("questionnaire");
 });
 
 toUploadButton.addEventListener("click", () => {
-  unlockStep("upload");
+  unlockScreen("upload");
   updateManifestPreview();
-  setStep("upload");
+  setScreen("upload");
 });
 
 buildTargetGrid();
 updateTargetSummary();
-updateCrossReady();

@@ -3,32 +3,214 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Researcher Demo</title>
+    <title>Research Console Demo</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="research-shell">
-      <header class="research-topbar">
-        <div>
-          <p class="eyebrow">Static researcher console</p>
-          <h1>Researcher Demo</h1>
+      <aside class="admin-rail" aria-label="Research Console navigation">
+        <div class="rail-brand">
+          <p class="eyebrow">Static mirror of /admin</p>
+          <h1>Research Console</h1>
         </div>
-        <nav class="top-actions" aria-label="Demo links">
+        <nav class="rail-nav">
+          <button class="rail-item is-active" type="button" data-section="dashboard">Dashboard</button>
+          <button class="rail-item" type="button" data-section="collection">Collection Analysis</button>
+          <button class="rail-item" type="button" data-section="screenshots">Screenshots</button>
+          <button class="rail-item" type="button" data-section="users">Users</button>
+          <button class="rail-item" type="button" data-section="evaluate">Evaluation</button>
+          <button class="rail-item" type="button" data-section="runs">Evaluation Runs</button>
+        </nav>
+        <div class="rail-links">
           <a href="../">Pages Home</a>
           <a href="../demo/">Collection Demo</a>
           <a href="https://github.com/RT64M/gesture-data_collection">Repository</a>
-        </nav>
-      </header>
+        </div>
+      </aside>
 
-      <main class="research-layout">
-        <aside class="rail" aria-label="Researcher sections">
-          <button class="rail-item is-active" type="button" data-section="library">Screenshot Library</button>
-          <button class="rail-item" type="button" data-section="coverage">Collection Coverage</button>
-          <button class="rail-item" type="button" data-section="cross">Cross Evaluation Review</button>
-          <button class="rail-item" type="button" data-section="report">Model Evaluation Report</button>
-        </aside>
+      <main class="admin-main">
+        <section class="research-panel is-active" id="dashboard">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Admin Dashboard</p>
+              <h2>Dashboard</h2>
+            </div>
+            <button class="secondary-button" type="button" id="openProviderButton">Provider API Settings</button>
+          </div>
 
-        <section class="research-panel is-active" id="library">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Users</span>
+              <strong>12</strong>
+            </article>
+            <article class="metric-card">
+              <span>Screenshots</span>
+              <strong>36</strong>
+            </article>
+            <article class="metric-card">
+              <span>Collection Records</span>
+              <strong>184</strong>
+            </article>
+            <article class="metric-card">
+              <span>Questionnaire Responses</span>
+              <strong>12</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Cloudflare Tunnel</h3>
+                <span class="status-pill">Installed / Stopped</span>
+              </div>
+              <dl class="detail-list">
+                <div>
+                  <dt>Local Target</dt>
+                  <dd>http://127.0.0.1:8000</dd>
+                </div>
+                <div>
+                  <dt>Public URL</dt>
+                  <dd>https://demo-tunnel.example</dd>
+                </div>
+                <div>
+                  <dt>Collect Link</dt>
+                  <dd>/collect</dd>
+                </div>
+                <div>
+                  <dt>Admin Link</dt>
+                  <dd>/admin</dd>
+                </div>
+              </dl>
+              <div class="action-strip">
+                <button class="secondary-button" type="button">Refresh</button>
+                <button class="primary-button" type="button">Start</button>
+                <button class="secondary-button" type="button">Stop</button>
+              </div>
+            </article>
+
+            <article class="panel-card provider-card" id="providerSettingsCard">
+              <div class="card-header">
+                <h3>Provider API Settings</h3>
+                <span class="status-pill">Demo values only</span>
+              </div>
+              <div class="provider-grid">
+                <label>
+                  Shared API Key
+                  <input type="password" placeholder="MULTIMODAL_API_KEY" />
+                </label>
+                <label>
+                  OpenRouter API Key
+                  <input type="password" placeholder="OPENROUTER_API_KEY" />
+                </label>
+                <label>
+                  Qwen API Key
+                  <input type="password" placeholder="QWEN_API_KEY" />
+                </label>
+                <label>
+                  DeepSeek API Key
+                  <input type="password" placeholder="DEEPSEEK_API_KEY" />
+                </label>
+              </div>
+              <p class="panel-note">Leave blank to keep unchanged in the real app. This static demo saves nothing.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="research-panel" id="collection">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Collection Analysis</p>
+              <h2>Collection Settings</h2>
+            </div>
+            <span class="status-pill">coverage_gap active</span>
+          </div>
+
+          <div class="settings-grid">
+            <label>
+              Sampling Mode
+              <select>
+                <option selected>coverage_gap</option>
+                <option>random</option>
+                <option>sequential</option>
+              </select>
+            </label>
+            <label>
+              Target Count
+              <input type="number" value="10" />
+            </label>
+            <label>
+              Coverage Target Users
+              <input type="number" value="5" />
+            </label>
+            <label>
+              Upload Timing
+              <select>
+                <option selected>final_review</option>
+                <option>per_record</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Allowed Upload Representations</h3>
+                <span class="status-pill">3 selected</span>
+              </div>
+              <div class="check-list">
+                <label><input type="checkbox" checked /> original_video</label>
+                <label><input type="checkbox" checked /> hand_crop_video</label>
+                <label><input type="checkbox" checked /> landmarks_json</label>
+              </div>
+            </article>
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Package Import Preview</h3>
+                <span class="status-pill">Static sample</span>
+              </div>
+              <dl class="detail-list">
+                <div>
+                  <dt>Records</dt>
+                  <dd>10</dd>
+                </div>
+                <div>
+                  <dt>Screenshots</dt>
+                  <dd>4</dd>
+                </div>
+                <div>
+                  <dt>Warnings</dt>
+                  <dd>1 duplicate record</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="data-table" role="table" aria-label="Collection coverage table">
+            <div class="table-row table-head" role="row">
+              <span>Screenshot</span>
+              <span>Active users</span>
+              <span>Active records</span>
+              <span>Replaced</span>
+              <span>Quality flags</span>
+            </div>
+            <div class="table-row" role="row">
+              <span>Calendar scheduling task</span>
+              <span>5 of 5</span>
+              <span>18</span>
+              <span>2</span>
+              <strong>1 low light</strong>
+            </div>
+            <div class="table-row" role="row">
+              <span>Spreadsheet filter task</span>
+              <span>3 of 5</span>
+              <span>11</span>
+              <span>0</span>
+              <strong>Needs coverage</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="research-panel" id="screenshots">
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Asset control</p>
@@ -60,95 +242,144 @@
               </div>
             </article>
           </div>
-
-          <div class="action-strip">
-            <button class="primary-button" type="button" data-next="coverage">Review Coverage</button>
-          </div>
         </section>
 
-        <section class="research-panel" id="coverage">
+        <section class="research-panel" id="users">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Collection health</p>
-              <h2>Collection Coverage</h2>
+              <p class="eyebrow">Participant records</p>
+              <h2>Users</h2>
             </div>
-            <span class="status-pill">Demo session active</span>
+            <span class="status-pill">Questionnaire Responses linked</span>
           </div>
-
-          <div class="coverage-grid">
-            <article class="metric-card">
-              <strong>18</strong>
-              <span>Active gesture records</span>
-            </article>
-            <article class="metric-card">
-              <strong>5</strong>
-              <span>Target users per screenshot</span>
-            </article>
-            <article class="metric-card">
-              <strong>2</strong>
-              <span>Replacement records</span>
-            </article>
-            <article class="metric-card">
-              <strong>4</strong>
-              <span>Pending uploads</span>
-            </article>
-          </div>
-
-          <div class="coverage-table" role="table" aria-label="Coverage table">
+          <div class="data-table" role="table" aria-label="Users table">
             <div class="table-row table-head" role="row">
-              <span>Screenshot</span>
-              <span>Active users</span>
-              <span>Quality flags</span>
+              <span>User</span>
+              <span>Sessions</span>
+              <span>Collection Records</span>
+              <span>Questionnaire Responses</span>
               <span>Status</span>
             </div>
             <div class="table-row" role="row">
-              <span>Calendar scheduling task</span>
-              <span>5 of 5</span>
-              <span>1 low light</span>
-              <strong>Ready</strong>
+              <span>demo_participant</span>
+              <span>1</span>
+              <span>10</span>
+              <span>1</span>
+              <strong>Active</strong>
             </div>
             <div class="table-row" role="row">
-              <span>Spreadsheet filter task</span>
-              <span>3 of 5</span>
-              <span>0</span>
-              <strong>Needs coverage</strong>
+              <span>pilot_reviewer</span>
+              <span>2</span>
+              <span>20</span>
+              <span>2</span>
+              <strong>Active</strong>
             </div>
-            <div class="table-row" role="row">
-              <span>Kanban review task</span>
-              <span>2 of 5</span>
-              <span>2 retakes</span>
-              <strong>Review</strong>
-            </div>
-          </div>
-
-          <div class="action-strip">
-            <button class="secondary-button" type="button" data-section-target="library">Back to Library</button>
-            <button class="primary-button" type="button" data-next="cross">Open Cross Review</button>
           </div>
         </section>
 
-        <section class="research-panel" id="cross">
+        <section class="research-panel" id="evaluate">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Human agreement</p>
-              <h2>Cross Evaluation Review</h2>
+              <p class="eyebrow">Evaluation</p>
+              <h2>Target Models</h2>
             </div>
-            <span class="status-pill">Static sample queue</span>
+            <span class="status-pill">Mock run controls</span>
           </div>
 
-          <div class="review-grid">
-            <article class="review-card">
-              <img src="../images/sample-calendar.png" alt="Synthetic calendar source" />
-              <div>
-                <p class="eyebrow">Source record</p>
-                <h3>Point at the design review slot</h3>
-                <p>Collector intent: open the calendar event and inspect details.</p>
+          <div class="evaluation-grid">
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Target Models</h3>
+                <span class="status-pill">6 defaults</span>
+              </div>
+              <div class="model-list">
+                <span>qwen / qwen3.5-flash</span>
+                <span>qwen / qwen3.5-plus</span>
+                <span>qwen / qwen3-vl-8b-instruct</span>
+                <span>gemini / gemma-4-26b-a4b-it</span>
+                <span>gemini / gemini-3.1-pro-preview</span>
+                <span>gemini / gemini-3-flash-preview</span>
               </div>
             </article>
-            <article class="review-card">
-              <p class="eyebrow">Evaluator answer</p>
-              <h3>Partial match</h3>
-              <p>The evaluator identifies the calendar slot but describes selecting instead of opening the event.</p>
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Evaluation Modes</h3>
+                <span class="status-pill">Select one or more</span>
+              </div>
+              <div class="check-list">
+                <label><input type="checkbox" checked /> single</label>
+                <label><input type="checkbox" checked /> two_stage</label>
+                <label><input type="checkbox" /> video_only</label>
+                <label><input type="checkbox" /> openrouter_only</label>
+              </div>
+              <dl class="detail-list">
+                <div>
+                  <dt>Judge Provider</dt>
+                  <dd>deepseek / deepseek-v4-pro</dd>
+                </div>
+                <div>
+                  <dt>Scope</dt>
+                  <dd>Selected screenshots with active records</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <article class="panel-card" style="margin-top: 14px;">
+            <div class="card-header">
+              <h3>Cross Evaluation Review</h3>
+              <span class="status-pill">Static sample queue</span>
+            </div>
+            <p class="panel-note">The evaluator reuses the first browser-local clip, reviews the observed gesture, and records the likely intent before export.</p>
+          </article>
+
+          <div class="action-strip">
+            <button class="primary-button" type="button" data-next="runs">Start Evaluation</button>
+          </div>
+        </section>
+
+        <section class="research-panel" id="runs">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Evaluation Runs</p>
+              <h2>Run Detail</h2>
+            </div>
+            <span class="status-pill" id="runStatus">Live Progress</span>
+          </div>
+
+          <div class="run-grid">
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Evaluation Runs</h3>
+                <span class="status-pill">eval_demo_001</span>
+              </div>
+              <dl class="detail-list">
+                <div>
+                  <dt>Status</dt>
+                  <dd>completed</dd>
+                </div>
+                <div>
+                  <dt>Result Count</dt>
+                  <dd>72</dd>
+                </div>
+                <div>
+                  <dt>Failed Targets</dt>
+                  <dd>0</dd>
+                </div>
+                <div>
+                  <dt>Mode</dt>
+                  <dd>single, two_stage</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="panel-card">
+              <div class="card-header">
+                <h3>Live Progress</h3>
+                <span class="status-pill">72 / 72</span>
+              </div>
+              <div class="progress-shell">
+                <div class="progress-fill" id="runProgress"></div>
+              </div>
               <div class="score-band">
                 <span>Correct</span>
                 <strong>62%</strong>
@@ -164,49 +395,25 @@
             </article>
           </div>
 
-          <div class="action-strip">
-            <button class="secondary-button" type="button" data-section-target="coverage">Back to Coverage</button>
-            <button class="primary-button" type="button" data-next="report">View Model Report</button>
-          </div>
-        </section>
-
-        <section class="research-panel" id="report">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">Evaluation output</p>
-              <h2>Model Evaluation Report</h2>
+          <article class="panel-card export-card">
+            <div class="card-header">
+              <h3>Model Evaluation Report</h3>
+              <span class="status-pill">Export ready</span>
             </div>
-            <span class="status-pill">Mock provider data</span>
-          </div>
-
-          <div class="report-grid">
-            <article class="report-card">
-              <p class="eyebrow">Best mode</p>
-              <h3>Two-stage reasoning</h3>
-              <p>Model first describes the gesture, then predicts interface intent with screenshot context.</p>
-              <strong class="large-score">0.78</strong>
-            </article>
-            <article class="report-card">
-              <p class="eyebrow">Failure cluster</p>
-              <h3>Ambiguous target regions</h3>
-              <p>Most partial scores came from correct gesture descriptions paired with nearby but wrong UI targets.</p>
-              <strong class="large-score">14</strong>
-            </article>
-            <article class="report-card wide">
-              <p class="eyebrow">Export package</p>
-              <pre>{
+            <div class="export-grid">
+              <button class="secondary-button" type="button">Export results.jsonl</button>
+              <button class="secondary-button" type="button">Export summary.json</button>
+              <button class="secondary-button" type="button">Export detailed_report.json</button>
+              <button class="secondary-button" type="button">Export paper_report.md</button>
+            </div>
+            <pre>{
   "results": "results.jsonl",
   "summary": "summary.json",
+  "detailed": "detailed_report.json",
   "report": "paper_report.md",
   "media_included": false
 }</pre>
-            </article>
-          </div>
-
-          <div class="action-strip">
-            <button class="secondary-button" type="button" data-section-target="cross">Back to Cross Review</button>
-            <button class="primary-button" type="button" id="simulateRunButton">Simulate New Run</button>
-          </div>
+          </article>
         </section>
       </main>
     </div>

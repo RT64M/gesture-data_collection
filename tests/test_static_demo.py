@@ -52,6 +52,50 @@ class StaticPublicDemoTests(unittest.TestCase):
         self.assertIn("Questionnaire", combined)
         self.assertIn("Upload Preview", combined)
 
+    def test_collection_demo_mirrors_real_collect_flow(self) -> None:
+        combined = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in [
+                DEMO_DIR / "index.html",
+                DEMO_DIR / "demo.js",
+            ]
+        )
+
+        expected_terms = [
+            "Participant Entry",
+            "Gesture Data Collection",
+            "Collection consent",
+            "Choose language",
+            "Enter username",
+            "Record gestures",
+            "Sampling Mode",
+            "Coverage Target Users",
+            "Collection In Progress",
+            "Record 1 of 10",
+            "Local backup ready",
+            "1. Record",
+            "2. Describe",
+            "3. Submit",
+            "Target Screenshot",
+            "MediaPipe hand tracking is ready",
+            "Waiting for hand detection",
+            "Record 4 Seconds",
+            "Confirm Video and Continue",
+            "Skip Current Screenshot",
+            "Stop Collection",
+            "Describe Gesture and Intent",
+            "Submission Receipt",
+            "Upload Original Video",
+            "Upload Hand Crop Video",
+            "Upload 21 Points JSON",
+            "Retry Local Uploads",
+            "Download Zip Backup",
+            "Confirm and Upload",
+        ]
+        for term in expected_terms:
+            with self.subTest(term=term):
+                self.assertIn(term, combined)
+
     def test_demo_reuses_the_collection_clip_without_network_upload(self) -> None:
         script = (DEMO_DIR / "demo.js").read_text(encoding="utf-8")
 
@@ -68,9 +112,9 @@ class StaticPublicDemoTests(unittest.TestCase):
         combined = "\n".join([html, styles, script])
 
         self.assertIn('lang="en"', html)
-        self.assertIn("Researcher Demo", combined)
+        self.assertIn("Research Console", combined)
         self.assertIn("Screenshot Library", combined)
-        self.assertIn("Collection Coverage", combined)
+        self.assertIn("Collection Analysis", combined)
         self.assertIn("Cross Evaluation Review", combined)
         self.assertIn("Model Evaluation Report", combined)
         self.assertIn("../demo/", html)
@@ -78,6 +122,51 @@ class StaticPublicDemoTests(unittest.TestCase):
         self.assertNotIn("fetch(", script)
         self.assertNotIn("XMLHttpRequest", script)
         self.assertNotIn("sendBeacon", script)
+
+    def test_researcher_demo_mirrors_real_admin_surfaces(self) -> None:
+        combined = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in [
+                RESEARCHER_DIR / "index.html",
+                RESEARCHER_DIR / "researcher.js",
+            ]
+        )
+
+        expected_terms = [
+            "Research Console",
+            "Dashboard",
+            "Users",
+            "Screenshots",
+            "Collection Records",
+            "Questionnaire Responses",
+            "Cloudflare Tunnel",
+            "Local Target",
+            "Public URL",
+            "Collect Link",
+            "Provider API Settings",
+            "Collection Analysis",
+            "Collection Settings",
+            "Sampling Mode",
+            "Coverage Target Users",
+            "Allowed Upload Representations",
+            "Package Import Preview",
+            "Evaluation",
+            "Target Models",
+            "Evaluation Modes",
+            "single",
+            "two_stage",
+            "video_only",
+            "openrouter_only",
+            "Judge Provider",
+            "Evaluation Runs",
+            "Run Detail",
+            "Live Progress",
+            "Export results.jsonl",
+            "paper_report.md",
+        ]
+        for term in expected_terms:
+            with self.subTest(term=term):
+                self.assertIn(term, combined)
 
 
 if __name__ == "__main__":
