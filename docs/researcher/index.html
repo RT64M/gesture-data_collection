@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Researcher Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="research-shell">
+      <header class="research-topbar">
+        <div>
+          <p class="eyebrow">Static researcher console</p>
+          <h1>Researcher Demo</h1>
+        </div>
+        <nav class="top-actions" aria-label="Demo links">
+          <a href="../">Pages Home</a>
+          <a href="../demo/">Collection Demo</a>
+          <a href="https://github.com/RT64M/gesture-data_collection">Repository</a>
+        </nav>
+      </header>
+
+      <main class="research-layout">
+        <aside class="rail" aria-label="Researcher sections">
+          <button class="rail-item is-active" type="button" data-section="library">Screenshot Library</button>
+          <button class="rail-item" type="button" data-section="coverage">Collection Coverage</button>
+          <button class="rail-item" type="button" data-section="cross">Cross Evaluation Review</button>
+          <button class="rail-item" type="button" data-section="report">Model Evaluation Report</button>
+        </aside>
+
+        <section class="research-panel is-active" id="library">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Asset control</p>
+              <h2>Screenshot Library</h2>
+            </div>
+            <span class="status-pill">Synthetic public samples</span>
+          </div>
+
+          <div class="library-grid">
+            <article class="screenshot-tile is-selected">
+              <img src="../images/sample-calendar.png" alt="Synthetic calendar task" />
+              <div>
+                <strong>Calendar scheduling task</strong>
+                <span>Collection enabled</span>
+              </div>
+            </article>
+            <article class="screenshot-tile">
+              <img src="../images/sample-spreadsheet.png" alt="Synthetic spreadsheet task" />
+              <div>
+                <strong>Spreadsheet filter task</strong>
+                <span>Collection enabled</span>
+              </div>
+            </article>
+            <article class="screenshot-tile">
+              <img src="../images/sample-kanban.png" alt="Synthetic kanban task" />
+              <div>
+                <strong>Kanban review task</strong>
+                <span>Review only</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="action-strip">
+            <button class="primary-button" type="button" data-next="coverage">Review Coverage</button>
+          </div>
+        </section>
+
+        <section class="research-panel" id="coverage">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Collection health</p>
+              <h2>Collection Coverage</h2>
+            </div>
+            <span class="status-pill">Demo session active</span>
+          </div>
+
+          <div class="coverage-grid">
+            <article class="metric-card">
+              <strong>18</strong>
+              <span>Active gesture records</span>
+            </article>
+            <article class="metric-card">
+              <strong>5</strong>
+              <span>Target users per screenshot</span>
+            </article>
+            <article class="metric-card">
+              <strong>2</strong>
+              <span>Replacement records</span>
+            </article>
+            <article class="metric-card">
+              <strong>4</strong>
+              <span>Pending uploads</span>
+            </article>
+          </div>
+
+          <div class="coverage-table" role="table" aria-label="Coverage table">
+            <div class="table-row table-head" role="row">
+              <span>Screenshot</span>
+              <span>Active users</span>
+              <span>Quality flags</span>
+              <span>Status</span>
+            </div>
+            <div class="table-row" role="row">
+              <span>Calendar scheduling task</span>
+              <span>5 of 5</span>
+              <span>1 low light</span>
+              <strong>Ready</strong>
+            </div>
+            <div class="table-row" role="row">
+              <span>Spreadsheet filter task</span>
+              <span>3 of 5</span>
+              <span>0</span>
+              <strong>Needs coverage</strong>
+            </div>
+            <div class="table-row" role="row">
+              <span>Kanban review task</span>
+              <span>2 of 5</span>
+              <span>2 retakes</span>
+              <strong>Review</strong>
+            </div>
+          </div>
+
+          <div class="action-strip">
+            <button class="secondary-button" type="button" data-section-target="library">Back to Library</button>
+            <button class="primary-button" type="button" data-next="cross">Open Cross Review</button>
+          </div>
+        </section>
+
+        <section class="research-panel" id="cross">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Human agreement</p>
+              <h2>Cross Evaluation Review</h2>
+            </div>
+            <span class="status-pill">Static sample queue</span>
+          </div>
+
+          <div class="review-grid">
+            <article class="review-card">
+              <img src="../images/sample-calendar.png" alt="Synthetic calendar source" />
+              <div>
+                <p class="eyebrow">Source record</p>
+                <h3>Point at the design review slot</h3>
+                <p>Collector intent: open the calendar event and inspect details.</p>
+              </div>
+            </article>
+            <article class="review-card">
+              <p class="eyebrow">Evaluator answer</p>
+              <h3>Partial match</h3>
+              <p>The evaluator identifies the calendar slot but describes selecting instead of opening the event.</p>
+              <div class="score-band">
+                <span>Correct</span>
+                <strong>62%</strong>
+              </div>
+              <div class="score-band">
+                <span>Partial</span>
+                <strong>31%</strong>
+              </div>
+              <div class="score-band">
+                <span>Wrong</span>
+                <strong>7%</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="action-strip">
+            <button class="secondary-button" type="button" data-section-target="coverage">Back to Coverage</button>
+            <button class="primary-button" type="button" data-next="report">View Model Report</button>
+          </div>
+        </section>
+
+        <section class="research-panel" id="report">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Evaluation output</p>
+              <h2>Model Evaluation Report</h2>
+            </div>
+            <span class="status-pill">Mock provider data</span>
+          </div>
+
+          <div class="report-grid">
+            <article class="report-card">
+              <p class="eyebrow">Best mode</p>
+              <h3>Two-stage reasoning</h3>
+              <p>Model first describes the gesture, then predicts interface intent with screenshot context.</p>
+              <strong class="large-score">0.78</strong>
+            </article>
+            <article class="report-card">
+              <p class="eyebrow">Failure cluster</p>
+              <h3>Ambiguous target regions</h3>
+              <p>Most partial scores came from correct gesture descriptions paired with nearby but wrong UI targets.</p>
+              <strong class="large-score">14</strong>
+            </article>
+            <article class="report-card wide">
+              <p class="eyebrow">Export package</p>
+              <pre>{
+  "results": "results.jsonl",
+  "summary": "summary.json",
+  "report": "paper_report.md",
+  "media_included": false
+}</pre>
+            </article>
+          </div>
+
+          <div class="action-strip">
+            <button class="secondary-button" type="button" data-section-target="cross">Back to Cross Review</button>
+            <button class="primary-button" type="button" id="simulateRunButton">Simulate New Run</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="researcher.js"></script>
+  </body>
+</html>

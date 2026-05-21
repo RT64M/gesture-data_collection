@@ -56,16 +56,14 @@ The images below are synthetic AI-generated desktop/application screenshots used
 
 ## Static Public Demo
 
-This repository also includes an English-only static walkthrough at [`docs/demo/index.html`](docs/demo/index.html). It is designed for GitHub Pages or direct local preview and does not require the FastAPI server.
+This repository also includes an English-only GitHub Pages showcase at [`docs/index.html`](docs/index.html). It is designed for direct browser launch and does not require the FastAPI server.
 
-The static demo shows one end-to-end public flow:
+The Pages showcase links to two static demos:
 
-- Record one gesture collection round over a synthetic screenshot.
-- Reuse that same browser-local video clip in a cross-evaluation round.
-- Complete a short questionnaire.
-- Simulate final packaging and upload without making any network request.
+- [`docs/demo/index.html`](docs/demo/index.html): participant collection, cross evaluation using the same browser-local clip, questionnaire, and simulated upload.
+- [`docs/researcher/index.html`](docs/researcher/index.html): researcher screenshot library, coverage dashboard, cross-evaluation review, and model-evaluation report preview.
 
-For GitHub Pages, publish the repository from the `docs/` folder and open `/demo/`. For local preview, open `docs/demo/index.html` in a current desktop browser.
+For GitHub Pages, publish the repository from the `docs/` folder and open the Pages root. For local preview, open `docs/index.html` in a current desktop browser.
 
 ## Quick Start
 
